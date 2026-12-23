@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SCAIS Demonstration Video - Recording Runbook and Script</title>
+<style>
+  :root { --ink:#1c2733; --muted:#5b6b7a; --head:#0f3d63; --say:#fff6e0; --sayline:#d9a13b; --rule:#d8e1ea; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:#eef2f6; color:var(--ink); font-family: "Segoe UI", Calibri, Arial, sans-serif; font-size:17px; line-height:1.55; }
+  main { max-width:960px; margin:0 auto; padding:40px 48px 90px; background:#ffffff; }
+  h1 { font-size:30px; line-height:1.2; color:var(--head); margin:56px 0 10px; }
+  h1:first-child { margin-top:0; }
+  h2 { font-size:24px; line-height:1.25; color:var(--head); margin:44px 0 6px; padding-top:14px; border-top:4px solid var(--head); }
+  h3 { font-size:15px; letter-spacing:0.08em; text-transform:uppercase; color:#8a6410; margin:22px 0 4px; }
+  p { margin:10px 0; }
+  code { font-family: Consolas, "Courier New", monospace; font-size:0.9em; background:#eef2f6; padding:1px 5px; border-radius:3px; }
+  ul { margin:8px 0 16px 0; padding-left:26px; }
+  li { margin:6px 0; }
+  .say { background:var(--say); border-left:9px solid var(--sayline); border-radius:0 6px 6px 0; margin:10px 0; padding:12px 20px; font-size:20px; line-height:1.6; }
+  .say p { margin:7px 0; }
+  hr { border:0; border-top:1px solid var(--rule); margin:30px 0; }
+  @page { margin: 16mm 15mm; }
+  @media print {
+    body { background:#ffffff; font-size:12.5pt; }
+    main { max-width:none; padding:0; }
+    h2 { break-before: page; }
+    .say, li { break-inside: avoid; }
+    hr { display:none; }
+  }
+</style>
+</head>
+<body>
+<main>
+<h1>SCAIS Demonstration Video — Recording Runbook and Script</h1>
+<p><strong>Project:</strong> SCAIS — Smart Course Advising Information System</p>
+<p><strong>Client and course:</strong> Bahrain Institute of Technology — IT7006 Object Oriented Design</p>
+<p><strong>Group:</strong> S1G1</p>
+<p><strong>Document:</strong> recording runbook and read-aloud script for deliverable 4, the demonstration video</p>
+<p><strong>Length:</strong> about 9 minutes of speech, about 10 minutes with the clicks</p>
+<h2>How to use this document</h2>
+<ul>
+<li>Work through the parts in order. <strong>Part 1</strong> prepares the machine. <strong>Part 2</strong> is the recording itself. <strong>Part 3</strong> is what to do when something breaks. <strong>Part 4</strong> is what to do after you stop.</li>
+<li>Every scene in Part 2 has the same labels. <strong>SCREEN</strong> is the window that must be visible. <strong>DO</strong> is the clicks. <strong>EXPECT</strong> is what must appear, so you know the step worked. <strong>Read aloud</strong> is the script: read the shaded lines.</li>
+<li>The times are cumulative from the moment the recording starts, and they include the time your hands need to click. Do not rush to catch up; keep the order.</li>
+<li>If you go off-script for a moment, rejoin at the next DO step. Nothing depends on exact wording except the facts in Appendix A.</li>
+<li>Say the lines in your own voice. Rewording is fine. Changing a fact is not.</li>
+</ul>
+<hr>
+<h1>PART 1 — Prepare the machine before recording</h1>
+<h2>1.1 Reset the demonstration data</h2>
+<p>The demo assumes that student02 has no plan waiting with her adviser, and that the audit log file does not exist yet. If SCAIS has been used on this machine, reset it first.</p>
+<ul>
+<li>Step 1 — Close the SCAIS application and wait about 5 seconds so LocalDB releases the file.</li>
+<li>Step 2 — In File Explorer, delete <code>src\SCAIS\SCAIS\Database\SCAIS.mdf</code></li>
+<li>Step 3 — Delete <code>src\SCAIS\SCAIS\Database\SCAIS_log.ldf</code></li>
+<li>Step 4 — Delete <code>src\SCAIS\SCAIS\bin\Debug\net48\SCAIS-audit.log</code></li>
+<li>Step 5 — Open <code>src\SCAIS\SCAIS.sln</code> in Visual Studio, check the toolbar says <strong>Debug</strong> and <strong>Any CPU</strong>, press <strong>F5</strong>, wait for the sign-in window, then close it.</li>
+<li>Step 6 — Wait 5 seconds so LocalDB releases the file again.</li>
+</ul>
+<p>The next time the application starts, the schema and the seed data are re-applied automatically, so the data is exactly what this script describes.</p>
+<h2>1.2 Open these windows before recording</h2>
+<ul>
+<li><strong>1. Title slide</strong> — a PowerPoint slide, or a plain text file at about 40pt, reading: SCAIS — Smart Course Advising Information System — Group S1G1 — IT7006.</li>
+<li><strong>2. Visual Studio</strong> — <code>SCAIS.sln</code> loaded, toolbar showing Debug and Any CPU.</li>
+<li><strong>3. Enterprise Architect</strong> — the SCAIS project open and zoomed to fit, with the use case diagram, the domain class diagram, the services and data class diagram, the ERD and the sequence diagram &quot;Eligibility and submit&quot; ready as tabs.</li>
+<li><strong>4. SQL Server Object Explorer</strong> — opened from the Visual Studio View menu, expanded to SCAIS, Tables, <code>dbo.Courses</code>, with View Data ready.</li>
+<li><strong>5. VS Code</strong> — the project folder open, the files named in Scene 8 already open as tabs, zoomed in with Ctrl and = two or three times, word wrap on.</li>
+<li><strong>6. File Explorer</strong> — <code>src\SCAIS\SCAIS\bin\Debug\net48\</code>, sorted by Date modified, so <code>SCAIS-audit.log</code> appears at the top when it is created.</li>
+<li><strong>7. Notepad</strong> — empty, ready to open the audit log.</li>
+</ul>
+<p>Close or minimise anything personal: mail, chat, other browser tabs, the taskbar tray.</p>
+<h2>1.3 Recorder settings</h2>
+<ul>
+<li><strong>Recorder</strong> — OBS Studio (free) with a scene containing Display Capture and Audio Input Capture for the microphone. Xbox Game Bar (Win and G) also works, but it records only the active window, so keep each window maximised.</li>
+<li><strong>Resolution and frame rate</strong> — 1920 × 1080 at 30 fps.</li>
+<li><strong>Output format</strong> — MP4, H.264 video and AAC audio.</li>
+<li><strong>Cursor</strong> — Capture Cursor on. Optionally turn on the Windows pointer highlight in Settings, Accessibility, Mouse pointer and touch.</li>
+<li><strong>Notifications</strong> — Settings, System, Notifications: set Focus assist to Priority only, or turn Do not disturb on.</li>
+<li><strong>Audio</strong> — record 15 seconds, stop, and play it back. You must hear yourself clearly with no clipping. Bad audio costs more marks than a rough visual.</li>
+</ul>
+<h2>1.4 Pre-flight checklist</h2>
+<ul>
+<li>&#9744; Data reset, in the order in 1.1, with the application opened once and closed</li>
+<li>&#9744; Windows 1 to 7 open in the order in 1.2</li>
+<li>&#9744; OBS preview shows the screen moving and the microphone meter moving</li>
+<li>&#9744; Focus assist on, no chats or mail open</li>
+<li>&#9744; 15-second test recording played back and audible</li>
+<li>&#9744; One rehearsal of the click path done without recording, then the data reset again</li>
+</ul>
+<hr>
+<h1>PART 2 — The recording script</h1>
+<p>Start the recording, take a breath, and go.</p>
+<h2>Scene 0 — Title — 0:00 to 0:15</h2>
+<p><strong>SCREEN</strong> — the title slide, full screen.</p>
+<p><strong>DO</strong> — nothing. Wait until the recording has run for two or three seconds before you start to speak.</p>
+<p><strong>EXPECT</strong> — the title slide visible and nothing else.</p>
+<h3>Read aloud</h3>
+<div class="say">
+<p>Good day. This is group S1G1, and this is SCAIS — the Smart Course Advising Information System — built for the Bahrain Institute of Technology for IT7006, Object Oriented Design.</p>
+<p>In this video we show the problem it solves, the design behind it, the working application, and then the code and the database underneath.</p>
+</div>
+<h2>Scene 1 — The problem and the system — 0:15 to 1:05</h2>
+<p><strong>SCREEN</strong> — the report, section 1, Project Overview — or a slide carrying the three problems.</p>
+<p><strong>DO</strong> — scroll slowly while you speak: problem statement first, then objectives, then target users. Do not read the slide aloud; speak the lines below.</p>
+<p><strong>EXPECT</strong> — report section 1 or the three-problem slide visible, text readable.</p>
+<h3>Read aloud</h3>
+<div class="say">
+<p>Bahrain Institute of Technology advises students on which subjects to register for by hand. That causes three problems.</p>
+<p>Prerequisite checking is manual and slow, so a single missed rule lets a student register for a subject they cannot pass. Students then take subjects they are not eligible for, waste a semester, and occupy a seat another student could have used. And there is no single view of a student&apos;s academic position.</p>
+<p>SCAIS solves all three. It validates every requested subject against its prerequisites and corequisites, and blocks or warns the student with a specific reason.</p>
+<p>It gives administrators, advisers and students one login screen, and redirects each of them to the dashboard for their role. It tracks every subject as completed, in progress or pending. And it produces two planning reports: course progression, and prerequisite compliance.</p>
+</div>
+<h2>Scene 2 — The design — 1:05 to 2:00</h2>
+<p><strong>SCREEN</strong> — Enterprise Architect, or the exported diagrams.</p>
+<p><strong>DO</strong> — show the diagrams in this order, pausing about 10 seconds on each: use case diagram, domain class diagram, services and data class diagram, ERD, sequence diagram &quot;Eligibility and submit&quot;.</p>
+<p><strong>EXPECT</strong> — each diagram visible and not cut off.</p>
+<h3>Read aloud</h3>
+<div class="say">
+<p>Here is the design. The use case model has three actors — administrator, adviser and student — and twenty-one use cases.</p>
+<p>The domain model is where the object-oriented design lives. User is an abstract class, and Student, Adviser and Administrator inherit from it, each overriding the same profile and dashboard methods. CourseRequest is the aggregate for a course plan, holding CourseRequestLine objects, and Enrollment records one course&apos;s status as completed, in progress or pending.</p>
+<p>Beside the domain are the service classes that run the use cases, the interfaces they depend on, and the data layer: eight repositories over one database manager.</p>
+<p>The database has thirteen tables in third normal form, with at least fifteen seeded rows in every table.</p>
+<p>And this is the sequence for an eligible course being submitted: the screen calls the advising service, the service validates through the rule pipeline, and the plan is stored.</p>
+</div>
+<h2>Scene 3 — Build, run, sign in — 2:00 to 2:50</h2>
+<p><strong>SCREEN</strong> — Visual Studio, then the SCAIS sign-in window.</p>
+<p><strong>DO</strong> — press <strong>F5</strong> and wait for the sign-in window. Type <code>student02</code> and a wrong password such as <code>wrong</code>, press <strong>Sign in</strong>. Then correct the password to <code>Student@123</code>, press <strong>Sign in</strong>, read the welcome message, press <strong>OK</strong>.</p>
+<p><strong>EXPECT</strong> — the red status line says &quot;The username or password is not correct.&quot; Then the welcome message shows &quot;Student - Networking - GPA 3.15&quot; and &quot;Opening the Student Dashboard&quot;. Then the student dashboard opens with &quot;No unread messages&quot; at the top right and &quot;Signed in as student02.&quot; in the status bar.</p>
+<h3>Read aloud</h3>
+<div class="say">
+<p>Here is the solution, running from Visual Studio. On start-up the application checks its database — a LocalDB data file inside the project — and rebuilds it from the embedded schema and seed scripts if it is missing.</p>
+<p>This is the only screen every role can open. A wrong password and an unknown username give the same message, so the screen never reveals which accounts exist.</p>
+<p>Now I sign in as student02 — Sara Ahmed Jassim, on the Networking track. The welcome message is produced by the Student class overriding the User class&apos;s profile method: the sign-in screen holds a User reference and never asks which subclass it has. And the application has redirected me to the student dashboard.</p>
+</div>
+<h2>Scene 4 — Student: record, eligibility, submit — 2:50 to 4:30</h2>
+<p><strong>SCREEN</strong> — the student dashboard, then &quot;My academic record&quot;.</p>
+<p><strong>DO</strong> — on the dashboard press <strong>My academic record and course plans</strong>. On the <strong>My record</strong> tab, point at the summary line and at the Status column, then at the in-progress and pending rows. Switch to the <strong>Eligible courses and new plan</strong> tab. Find IT221 and point at Blocked and the Explanation column. Then point at IT220 and its Explanation. Select the row <strong>IT107 Computer Networks</strong> and press <strong>Add selected to plan</strong>. Press <strong>Submit plan for review</strong>, confirm Yes, press OK on the confirmation, then open the <strong>My requests</strong> tab and point at the new row.</p>
+<p><strong>EXPECT</strong> — on My record, a summary of earned and in-progress credits and rows marked Completed with grades, InProgress, and Pending. On the eligible tab, IT221 Networking and Data Communications 2 marked Blocked with the explanation naming IT220 Advanced Networking, and IT220 Advanced Networking marked Blocked with the explanation naming IT107 Computer Networks. After Add, the status line reads &quot;IT107 Computer Networks added to the plan.&quot; and the My plan grid has one row. After Submit, a message box confirms the plan was submitted and the My requests tab shows the plan as Submitted.</p>
+<h3>Read aloud</h3>
+<div class="say">
+<p>The first tab is my whole academic record. The summary counts my credits by status, and the grid shows the status tracking the brief asks for: completed courses with their grades, the course in progress this semester, and courses still pending. The screen does no arithmetic — the report service builds it.</p>
+<p>The second tab is the recommendation and the warning. Every course in my track and the core subjects is listed with the verdict of five eligibility rules: already completed, specialisation, credit limit, prerequisite and corequisite.</p>
+<p>IT221 Networking and Data Communications 2 shows blocked, and the reason names the missing course: IT220 Advanced Networking. IT220 itself is blocked because IT107 Computer Networks is not completed.</p>
+<p>The rules are separate classes behind one interface. The validator runs all of them and reports every failure at once.</p>
+<p>Now I select an eligible course, IT107 Computer Networks, and add it to my plan. The plan at the bottom is the draft I am building.</p>
+<p>Submitting calls the advising service. The service attaches the observers to the plan before the plan announces its own status change — so the confirmation message was written by the notification observer, and the audit observer has written a log line, without the screen or the plan knowing either of them exists. The plan now appears in my requests as submitted, waiting for my adviser.</p>
+</div>
+<h2>Scene 5 — Adviser: review, approve, audit log — 4:30 to 5:50</h2>
+<p><strong>SCREEN</strong> — the sign-in window, the adviser dashboard, &quot;Course plans awaiting your decision&quot;, then File Explorer and Notepad.</p>
+<p><strong>DO</strong> — close the record screen, press <strong>Sign out</strong> and confirm. Sign in as <code>adviser02</code> with <code>Adviser@123</code>, press OK on the welcome. Press <strong>Review submitted course plans</strong>. Select the row for <strong>Sara Ahmed Jassim</strong>. Point at the Courses requested grid. Click the remark box and type: <code>Approved. Good choice - IT107 also opens IT220 next semester.</code> Press <strong>Approve plan</strong>, confirm Yes, press OK. Close the review screen, switch to File Explorer on <code>bin\Debug\net48\</code>, double-click <code>SCAIS-audit.log</code>, and point at the last line in Notepad.</p>
+<p><strong>EXPECT</strong> — after signing in as adviser02 the status bar reads &quot;Signed in as adviser02.&quot; and the top right shows an unread message. The review screen has one row for Sara Ahmed Jassim with 1 course and 3 credits. After approving, a message box says the plan has been approved, the queue is empty (&quot;Nothing is awaiting your decision.&quot;), and <code>SCAIS-audit.log</code> appears in the folder with a last line made of: date and time, request number, student 2, Approved, courses 1, credits 3.</p>
+<h3>Read aloud</h3>
+<div class="say">
+<p>I sign out, and sign in as adviser02, Dr Ahmed Al Khalifa, who is student02&apos;s adviser.</p>
+<p>In the review screen I select Sara&apos;s plan and see the courses she requested, with the same eligibility verdicts shown to me.</p>
+<p>I type a remark and press Approve. The remark is required, because the domain model refuses a decision without one — the student has to be told why. Approving attaches the observers and lets the plan approve itself, and then the service creates a pending enrolment for every eligible approved course.</p>
+<p>And this is the Observer pattern working end to end. Nothing on that review screen writes a log file: the audit observer does. Its line records the timestamp, the request, the student, the new status, the course count and the credit total.</p>
+</div>
+<h2>Scene 6 — Student sees the decision — 5:50 to 6:30</h2>
+<p><strong>SCREEN</strong> — the student dashboard, &quot;My messages&quot;, &quot;My academic record&quot;.</p>
+<p><strong>DO</strong> — close Notepad, return to SCAIS, press <strong>Sign out</strong>, sign in again as <code>student02</code> with <code>Student@123</code>. Point at the top right of the dashboard. Press <strong>View my messages</strong>, point at the new message and read the remark, press <strong>Mark all as read</strong>, press Close. Press <strong>My academic record and course plans</strong> and, on the <strong>My record</strong> tab, point at the new IT107 row marked Pending.</p>
+<p><strong>EXPECT</strong> — &quot;1 unread message(s)&quot; at the top right; the messages grid has a new row carrying the remark; after Mark all as read the label shows &quot;No unread messages&quot;; the My record grid now includes IT107 Computer Networks with status Pending.</p>
+<h3>Read aloud</h3>
+<div class="say">
+<p>Back as student02, the dashboard now reports an unread message. It was written by the second observer, the notification observer, at the moment the plan was approved — the review screen knows nothing about it. The message carries my adviser&apos;s remark.</p>
+<p>And in my academic record, IT107 now appears as pending for the coming semester, because approving the plan created a pending enrolment for each eligible course. That is the status tracking requirement closing the loop.</p>
+</div>
+<h2>Scene 7 — Administrator: catalogue, rules, reports — 6:30 to 7:40</h2>
+<p><strong>SCREEN</strong> — the administrator dashboard, user accounts, the course catalogue and rules, assign advisees, and reports.</p>
+<p><strong>DO</strong> — press <strong>Sign out</strong>, sign in as <code>admin</code> with <code>Admin@123</code>. Press <strong>Manage user accounts</strong>, point at the Role and Active columns, then Close. Press <strong>Maintain course catalogue</strong>, show the <strong>Courses</strong> tab, then the <strong>Rules</strong> tab, and point at the IT221 row, then Close. Press <strong>Assign advisees to advisers</strong>, point at the grid, then Close. Press <strong>Reports</strong>: with <strong>Student course progression</strong> selected, choose Sara Ahmed Jassim, press <strong>Run report</strong>, then change the report drop-down to <strong>Prerequisite compliance</strong>, press <strong>Run report</strong>, point at a blocked row, optionally press <strong>Export to CSV</strong> and show the saved file, then Close.</p>
+<p><strong>EXPECT</strong> — the administrator dashboard lists Manage user accounts, Assign advisees to advisers, Maintain course catalogue, Maintain prerequisite rules, and Reports. The Rules tab includes the row where IT221 requires IT220. The progression report shows Sara&apos;s completed, in-progress and pending rows. The compliance report lists blocked students with the missing course and the rule type.</p>
+<h3>Read aloud</h3>
+<div class="say">
+<p>As administrator I get a different dashboard. The menu items are filtered by this account&apos;s capability flags, not by a test of the role.</p>
+<p>I can maintain user accounts — create, edit and deactivate. I can maintain the course catalogue, and the prerequisite and corequisite rules. The rules tab is where the rule that blocked IT221 is stored: IT221 requires IT220. And I can assign advisees to advisers.</p>
+<p>Then the two reports. The student course progression report summarises where one student stands. The prerequisite compliance report lists the students who cannot take a course, and the exact subject blocking them. Both run through the same report service the other screens use, so a report can never disagree with what a student or an adviser sees.</p>
+</div>
+<h2>Scene 8 — The database and the code — 7:40 to 9:10</h2>
+<p><strong>SCREEN</strong> — SQL Server Object Explorer, then VS Code.</p>
+<p><strong>DO</strong> — in SQL Server Object Explorer expand SCAIS and Tables, point at the list, open <strong>View Data</strong> on <code>dbo.Courses</code> and point at the rows. Switch to VS Code and open, in this order, pointing at the named members only: <code>Domain\User.cs</code>, <code>Domain\Student.cs</code>, <code>Domain\Enrollment.cs</code>, <code>Domain\CourseRequest.cs</code>, <code>Business\EligibilityValidator.cs</code>, <code>Observers\StudentNotificationService.cs</code> and <code>Observers\AuditLogService.cs</code> side by side, <code>DataAccess\DatabaseManager.cs</code>, then <code>Interfaces\IEligibilityRule.cs</code> and <code>Business\PrerequisiteRule.cs</code>.</p>
+<p><strong>EXPECT</strong> — the thirteen tables under SCAIS and data visible in View Data; in VS Code, code large enough to read at 1080p.</p>
+<h3>Read aloud</h3>
+<div class="say">
+<p>Underneath is a SQL Server LocalDB database, stored as a data file inside the Visual Studio project. Thirteen tables in third normal form, at least fifteen seeded records in every table, including the join tables.</p>
+<p>The application reads and writes it through eight repository classes, and every connection comes from one sealed DatabaseManager with a private constructor — the Singleton pattern.</p>
+<p>In the code: User is abstract, its password field is private, and the hash is exposed only through an internal accessor that the data layer needs. Enrollment encapsulates its state: the status has no public setter, and changes only through MarkCompleted. Student overrides the profile summary that the sign-in screen called through a User reference — that is polymorphism.</p>
+<p>CourseRequest is the Observer subject. Attach and Detach add and remove listeners, and NotifyObservers calls both after a status change. The two observers sit behind one interface, which is how approving a plan both writes the student&apos;s message and writes the audit line.</p>
+<p>EligibilityValidator is the Context of the Strategy pattern. It loops over rules behind IEligibilityRule — here the prerequisite rule, which reads the Prerequisites table — so a new rule is one new class and one line in CreateDefaultRules, and the validator itself never changes.</p>
+<p>DatabaseManager is sealed, with a private constructor and one static Instance property, and it is the single place that knows the connection string.</p>
+</div>
+<h2>Scene 9 — Close — 9:10 to 9:40</h2>
+<p><strong>SCREEN</strong> — the title slide again, or the report&apos;s conclusion section.</p>
+<p><strong>DO</strong> — let the last screen sit for two seconds, then stop the recording.</p>
+<p><strong>EXPECT</strong> — the recording stopped cleanly.</p>
+<h3>Read aloud</h3>
+<div class="say">
+<p>To close, the limitations, which the report states openly. The password hash uses a fixed salt, and session state is held in a static class, so SCAIS runs one signed-in user at a time. Both are correct for a single-user desktop application, and both would change for the web and mobile front ends the institute has planned — which is exactly why the business logic lives in its own classes rather than in the forms.</p>
+<p>Thank you for watching.</p>
+</div>
+<hr>
+<h1>PART 3 — If something goes wrong while recording</h1>
+<p>Stop the take, fix it, reset the data and start again. Do not narrate around a problem.</p>
+<ul>
+<li><strong>The student already has a plan in the adviser queue</strong> — the data was not reset. Do section 1.1 and start again.</li>
+<li><strong>IT221 is not shown as Blocked, or the missing course is different</strong> — the wrong account or an edited database. Sign in again as <code>student02</code> and check the sign-in screen names Sara Ahmed Jassim. If the database was edited, delete SCAIS.mdf and SCAIS_log.ldf as in 1.1 and let it rebuild.</li>
+<li><strong>The audit log already has old lines</strong> — delete <code>bin\Debug\net48\SCAIS-audit.log</code> before the take, as in 1.1 step 4.</li>
+<li><strong>A file is locked when you try to delete the database</strong> — the application is still open, or LocalDB is still releasing the file. Close SCAIS, wait 5 seconds, try again.</li>
+<li><strong>A message box reads &quot;SCAIS could not prepare its database&quot;</strong> — LocalDB is stopped. In a command prompt run <code>sqllocaldb start MSSQLLocalDB</code> and try again.</li>
+<li><strong>A grid looks empty on a screen</strong> — close the screen and open it again from the dashboard menu; the screens reload their data when they open.</li>
+<li><strong>You misspoke</strong> — do not restart the whole video. Stop, take a breath, repeat the sentence, and note the time so it can be cut later. Only the facts in Appendix A must be right.</li>
+</ul>
+<hr>
+<h1>PART 4 — After you stop recording</h1>
+<ul>
+<li><strong>Watch the whole recording once</strong> before exporting. Check that the pointer is visible, the code and diagrams are readable, your voice is audible, and no notification or private window appears.</li>
+<li><strong>Export</strong> MP4, 1920 × 1080, with audio. Keep the original recording until the exported file has been checked.</li>
+<li><strong>Name</strong> the file <code>S1G1-demo-video.mp4</code>.</li>
+<li><strong>Put it in the submission.</strong> The <code>S1G1</code> zip contains the report, the Enterprise Architect project file, the C# project and this video. If the zip cannot take the video, upload the video where the brief asks and record the link in <code>deliverables/</code>.</li>
+<li><strong>Record the file name or link</strong> in <code>deliverables/</code> so the team can find it at marking time.</li>
+</ul>
+<hr>
+<h1>Appendix A — Facts you must get right</h1>
+<ul>
+<li><strong>Demo student</strong> — <code>student02</code> / <code>Student@123</code>, Sara Ahmed Jassim, StudentId 2, Networking track, GPA 3.15.</li>
+<li><strong>Her adviser</strong> — <code>adviser02</code> / <code>Adviser@123</code>, Dr. Ahmed Al Khalifa, AdviserId 2.</li>
+<li><strong>Administrator</strong> — <code>admin</code> / <code>Admin@123</code>, System Administrator.</li>
+<li><strong>Her record before the demo</strong> — Completed: IT101, IT102, IT103 with grades; In progress: IT104 Programming Fundamentals; Pending: IT105 Data Structures.</li>
+<li><strong>Why IT221 is blocked</strong> — IT221 Networking and Data Communications 2 requires IT220 Advanced Networking, which she has not completed.</li>
+<li><strong>Why IT220 is blocked</strong> — IT220 Advanced Networking requires IT107 Computer Networks (and IT103 Unix System).</li>
+<li><strong>The course added in the demo</strong> — IT107 Computer Networks, 3 credits; after approval it appears in her record as Pending.</li>
+<li><strong>The five eligibility rules</strong> — Already Completed, Specialization, Credit Limit (18 credits per semester), Prerequisite, Corequisite.</li>
+<li><strong>Database</strong> — 13 tables, third normal form, at least 15 seeded rows in every table.</li>
+<li><strong>Audit log path</strong> — <code>src\SCAIS\SCAIS\bin\Debug\net48\SCAIS-audit.log</code>, next to SCAIS.exe.</li>
+<li><strong>Audit log line</strong> — date and time, request number, student, new status, course count, credits.</li>
+<li><strong>Do not claim</strong> — no e-mail is sent, no web or mobile front end exists yet, one signed-in user at a time, eligibility rules are registered in code.</li>
+</ul>
+<h1>Appendix B — The 90-second version</h1>
+<p>Use this only if the brief limits the length.</p>
+<ul>
+<li><strong>0:00</strong> Title slide — &quot;SCAIS — Smart Course Advising Information System, group S1G1, IT7006.&quot;</li>
+<li><strong>0:10</strong> Sign in as <code>student02</code> to the student dashboard — &quot;One login screen for three roles; a student is redirected to the student dashboard.&quot;</li>
+<li><strong>0:25</strong> Eligible courses tab, then My record tab — &quot;Completed, in progress and pending courses; the rules block IT221 because IT220 Advanced Networking is its prerequisite, and IT220 because IT107 is missing.&quot;</li>
+<li><strong>0:50</strong> Add IT107, then Submit plan for review — &quot;An eligible course is added, and the plan is submitted to the adviser.&quot;</li>
+<li><strong>1:05</strong> Sign in as <code>adviser02</code>, Review submitted course plans, approve with a remark, then the audit log — &quot;The adviser approves with a remark; the observers write the message and this audit line, and neither the screen nor the plan knows they exist.&quot;</li>
+<li><strong>1:25</strong> Sign in as <code>student02</code>, View my messages, record tab — &quot;The student reads the remark, and IT107 now appears as pending.&quot;</li>
+<li><strong>1:40</strong> Sign in as <code>admin</code>, Reports, both reports — &quot;The administrator produces the progression and the compliance report.&quot;</li>
+<li><strong>1:55</strong> SQL Server Object Explorer, then <code>CourseRequest.cs</code> — &quot;Thirteen normalised tables, and the Observer subject with its two observers.&quot;</li>
+</ul>
+<h1>Appendix C — Which scene proves what</h1>
+<ul>
+<li><strong>Rubric 1, Project Overview, 10 marks</strong> — Scene 1, and the opening of Scene 0.</li>
+<li><strong>Rubric 2, UML Design, 25 marks</strong> — Scene 2.</li>
+<li><strong>Rubric 3, Object-Oriented Concepts, 25 marks</strong> — Scene 3 for polymorphism, Scene 4 for encapsulation and abstraction, Scene 8 for inheritance, interfaces and polymorphism in code.</li>
+<li><strong>Rubric 4, Design Patterns and ERD, 20 marks</strong> — Scene 5 and Scene 6 for Observer, Scene 8 for Strategy, Singleton, the ERD and the tables.</li>
+<li><strong>Rubric 5, User Interface and System Implementation, 10 marks</strong> — Scenes 3 to 7: the whole application.</li>
+<li><strong>Rubric 6, Data Layer and Database, 10 marks</strong> — the opening of Scene 8: tables, repositories, and the data file inside the project.</li>
+</ul>
+<h1>Appendix D — Rehearsal read-through and word counts</h1>
+<p>Read the whole script aloud once, without clicking, to find the phrases that trip you. Approximate spoken words per scene at about 150 words a minute:</p>
+<ul>
+<li><strong>Scene 0</strong> — 35 words, 15 seconds.</li>
+<li><strong>Scene 1</strong> — 140 words, 55 seconds.</li>
+<li><strong>Scene 2</strong> — 150 words, 60 seconds.</li>
+<li><strong>Scene 3</strong> — 120 words, 50 seconds.</li>
+<li><strong>Scene 4</strong> — 210 words, 90 seconds.</li>
+<li><strong>Scene 5</strong> — 170 words, 70 seconds.</li>
+<li><strong>Scene 6</strong> — 85 words, 40 seconds.</li>
+<li><strong>Scene 7</strong> — 150 words, 60 seconds.</li>
+<li><strong>Scene 8</strong> — 230 words, 90 seconds.</li>
+<li><strong>Scene 9</strong> — 75 words, 35 seconds.</li>
+<li><strong>Total</strong> — about 1,365 spoken words: about 9 minutes of speech, about 10 minutes with the clicks.</li>
+</ul>
+<p>If that is longer than the brief allows, cut Scene 2 to one sentence, skip the user-account and assign-advisees visits in Scene 7, and use Appendix B for the demo itself.</p>
+</main>
+</body>
+</html>

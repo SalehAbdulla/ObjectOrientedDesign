@@ -74,18 +74,19 @@ Submission zip must be named `S1G1` (Stream 1, Group 1) and contain: Project Rep
 4. [`docs/08-windows-first-run-and-test.md`](docs/08-windows-first-run-and-test.md) — **start here to run it.** Pre-flight checklist, the nine-step demonstration path, the screenshot checklist, and the five most likely first-run failures with their fixes.
 5. [`src/SCAIS/README.md`](src/SCAIS/README.md) — the application's own README: architecture, credentials and the demonstration script.
 6. [`docs/07-verification.md`](docs/07-verification.md) — what was verified and how, including the database checks run against a live engine.
+7. [`docs/09-demo-video-runbook.md`](docs/09-demo-video-runbook.md) — the recording runbook and the read-aloud script for the demonstration video, screen by screen. The same document is also saved as [`09-demo-video-runbook.html`](docs/09-demo-video-runbook.html) (open in a browser, print to PDF) and [`09-demo-video-runbook.docx`](docs/09-demo-video-runbook.docx).
 
 ### The diagrams (for redrawing in Enterprise Architect)
-7. [`docs/uml/README.md`](docs/uml/README.md) — the diagram index and the EA redraw guide.
-8. The twelve diagram sources are in [`docs/uml/`](docs/uml), each with an element checklist. Rendered PNGs are in [`docs/uml/png/`](docs/uml/png).
-9. [`docs/uml/07-consistency-checklist.md`](docs/uml/07-consistency-checklist.md) — the two consistency marks.
+8. [`docs/uml/README.md`](docs/uml/README.md) — the diagram index and the EA redraw guide.
+9. The twelve diagram sources are in [`docs/uml/`](docs/uml), each with an element checklist. Rendered PNGs are in [`docs/uml/png/`](docs/uml/png).
+10. [`docs/uml/07-consistency-checklist.md`](docs/uml/07-consistency-checklist.md) — the two consistency marks.
 
 ### The report
-10. [`docs/report/README.md`](docs/report/README.md) — the assembly guide, mapping each section to its marks.
-11. Sections 1 to 7 follow the official template exactly.
+11. [`docs/report/README.md`](docs/report/README.md) — the assembly guide, mapping each section to its marks.
+12. Sections 1 to 7 follow the official template exactly.
 
 ### Earlier drafts
-12. [`docs/06-report-structure.md`](docs/06-report-structure.md) — the original report guide, superseded by `docs/report/`.
+13. [`docs/06-report-structure.md`](docs/06-report-structure.md) — the original report guide, superseded by `docs/report/`.
 
 ---
 
