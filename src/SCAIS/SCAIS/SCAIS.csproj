@@ -46,4 +46,15 @@
     </EmbeddedResource>
   </ItemGroup>
 
+  <!--
+    The LocalDB data file is part of the project (the brief requires the database to
+    be submitted as a local data file inside the Visual Studio project). It is created
+    in this folder on the first run and attached through AttachDbFilename; it is not
+    copied to bin, so there is only ever one copy of the data.
+  -->
+  <ItemGroup>
+    <None Include="Database\SCAIS.mdf" Condition="Exists('Database\SCAIS.mdf')" />
+    <None Include="Database\SCAIS_log.ldf" Condition="Exists('Database\SCAIS_log.ldf')" />
+  </ItemGroup>
+
 </Project>

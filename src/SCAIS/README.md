@@ -21,11 +21,12 @@
 2. Make sure the toolbar shows **Debug** and **Any CPU**.
 3. Press **F5**.
 
-On the first run the application creates its own database. You do **not** need to
-attach a `.mdf`, run a script, or configure anything: `DatabaseManager.EnsureDatabase()`
-runs before the login screen appears and will
+The database is the LocalDB data file **`SCAIS/Database/SCAIS.mdf`**, which is part of
+the project and is attached through `AttachDbFilename=|DataDirectory|\SCAIS.mdf`.
+`DatabaseManager` points `|DataDirectory|` at the project's `Database` folder, and
+`DatabaseManager.EnsureDatabase()` runs before the login screen appears and will
 
-1. create the `SCAIS` database if it does not exist,
+1. create `SCAIS.mdf` in that folder if the file is missing (first run on a new machine),
 2. apply the embedded schema (`Database/01_schema.sql`),
 3. apply the embedded seed data (`Database/02_seed.sql`).
 
@@ -111,12 +112,13 @@ shown; the application itself is unaffected. All three dashboards share their ch
 through `UI/DashboardForm.cs` and `UI/UiTheme.cs`, which is what keeps the appearance
 consistent.
 
-**The database is created by the application, not by the marker.**
-The brief asks for the database to be a local data file included in the project.
-Shipping a `.mdf` that only attaches on one machine is fragile, so instead the schema
-and seed data are embedded in the assembly and applied automatically. The `.mdf` that
-LocalDB creates can be detached and added to the project if a physical file is
-required; the connection string in `App.config` is the only thing that would change.
+**The database is a local data file inside the project.**
+The brief asks for the database to be submitted as a local data file included in the
+Visual Studio project, so `SCAIS.mdf` (with `SCAIS_log.ldf`) lives in `SCAIS/Database`
+and is attached with `AttachDbFilename`. If the file is ever missing, the application
+recreates it from the embedded schema and seed scripts, so the project still runs on a
+machine where the file did not travel. Close the application (and wait a few seconds for
+LocalDB to release the file) before zipping the project.
 
 ---
 
@@ -134,7 +136,8 @@ These are stated honestly rather than hidden, and are repeated in the project re
   one registration line, not a change to the validator.
 - The reports print through `PrintDocument` rather than a reporting component, so the
   layout is functional rather than highly formatted.
-- The application has not yet been run. It compiles cleanly against the .NET Framework
-  4.8 reference assemblies with zero errors and zero warnings, but Windows Forms cannot
-  execute on the machine it was written on, so the first execution happens in Visual
-  Studio on Windows.
+- The application has been built and run on Windows 11 with Visual Studio: the solution
+  compiles with zero errors, the sign-in window appears, and the database file
+  `SCAIS/Database/SCAIS.mdf` is created and seeded on the first run. The nine-step
+  demonstration path in section 4 is walked while recording the demonstration video; the
+  recording runbook and script are in `docs/09-demo-video-runbook.md`.

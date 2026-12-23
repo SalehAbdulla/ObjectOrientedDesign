@@ -49,6 +49,12 @@ namespace SCAIS.DataAccess
         /// <summary>Logical name of the embedded seed script (see SCAIS.csproj).</summary>
         private const string SeedResourceName = "SCAIS.Database.Seed.sql";
 
+        /// <summary>File name of the project's project file, used to find the project folder.</summary>
+        private const string ProjectFileName = "SCAIS.csproj";
+
+        /// <summary>Folder (inside the project) that holds the scripts and the LocalDB data file.</summary>
+        private const string DatabaseFolderName = "Database";
+
         /// <summary>Guard used to make lazy initialisation thread safe.</summary>
         private static readonly object SyncRoot = new object();
 
@@ -64,6 +70,7 @@ namespace SCAIS.DataAccess
         /// </summary>
         private DatabaseManager()
         {
+            ConfigureDataDirectory();
             this.connectionString = ReadConnectionString();
         }
 
@@ -115,15 +122,31 @@ namespace SCAIS.DataAccess
         public void EnsureDatabase()
         {
             SqlConnectionStringBuilder builder = new SqlConnectionStringBuilder(this.connectionString);
-            string databaseName = builder.InitialCatalog;
 
-            if (string.IsNullOrEmpty(databaseName))
+            if (!string.IsNullOrEmpty(builder.AttachDBFilename))
             {
-                throw new InvalidOperationException(
-                    "The SCAIS connection string does not specify an Initial Catalog (database name).");
-            }
+                // The brief requires the database to be a local data file inside the
+                // Visual Studio project, so the normal configuration attaches SCAIS.mdf.
+                // On a machine where the file is missing it is created first.
+                string dataFile = ExpandDataDirectory(builder.AttachDBFilename);
 
-            this.CreateDatabaseIfMissing(builder, databaseName);
+                if (!File.Exists(dataFile))
+                {
+                    CreateDataFile(builder, dataFile);
+                }
+            }
+            else
+            {
+                string databaseName = builder.InitialCatalog;
+
+                if (string.IsNullOrEmpty(databaseName))
+                {
+                    throw new InvalidOperationException(
+                        "The SCAIS connection string specifies neither AttachDbFilename nor Initial Catalog.");
+                }
+
+                this.CreateDatabaseIfMissing(builder, databaseName);
+            }
 
             using (SqlConnection connection = this.CreateConnection())
             {
@@ -136,8 +159,106 @@ namespace SCAIS.DataAccess
         }
 
         /// <summary>
+        /// Points |DataDirectory| at the project's Database folder, so the LocalDB data
+        /// file SCAIS.mdf lives inside the Visual Studio project (as the brief requires)
+        /// rather than in a copy under bin. When the application runs outside the project
+        /// folder, the Database folder next to the executable is used instead.
+        /// </summary>
+        private static void ConfigureDataDirectory()
+        {
+            string baseDirectory = AppDomain.CurrentDomain.BaseDirectory;
+            string dataDirectory = Path.Combine(baseDirectory, DatabaseFolderName);
+
+            DirectoryInfo folder = new DirectoryInfo(baseDirectory);
+
+            for (int level = 0; level < 6 && folder != null; level++)
+            {
+                if (File.Exists(Path.Combine(folder.FullName, ProjectFileName)))
+                {
+                    dataDirectory = Path.Combine(folder.FullName, DatabaseFolderName);
+                    break;
+                }
+
+                folder = folder.Parent;
+            }
+
+            Directory.CreateDirectory(dataDirectory);
+            AppDomain.CurrentDomain.SetData("DataDirectory", dataDirectory);
+        }
+
+        /// <summary>
+        /// Replaces the |DataDirectory| token with the folder chosen by
+        /// <see cref="ConfigureDataDirectory"/> and returns a full path.
+        /// </summary>
+        private static string ExpandDataDirectory(string path)
+        {
+            const string Token = "|DataDirectory|";
+            string dataDirectory = AppDomain.CurrentDomain.GetData("DataDirectory") as string
+                                   ?? AppDomain.CurrentDomain.BaseDirectory;
+
+            if (path.StartsWith(Token, StringComparison.OrdinalIgnoreCase))
+            {
+                path = Path.Combine(dataDirectory, path.Substring(Token.Length).TrimStart('\\', '/'));
+            }
+
+            return Path.GetFullPath(path);
+        }
+
+        /// <summary>
+        /// Creates an empty SCAIS.mdf (and its log file) at the given path through the
+        /// LocalDB master database, then detaches it so the application can attach it
+        /// through AttachDbFilename. The schema and seed data are applied afterwards by
+        /// <see cref="EnsureDatabase"/>.
+        /// </summary>
+        private static void CreateDataFile(SqlConnectionStringBuilder builder, string dataFile)
+        {
+            string logFile = Path.Combine(
+                Path.GetDirectoryName(dataFile),
+                Path.GetFileNameWithoutExtension(dataFile) + "_log.ldf");
+
+            if (File.Exists(logFile))
+            {
+                // A log file without its data file is unusable and would block CREATE DATABASE.
+                File.Delete(logFile);
+            }
+
+            SqlConnectionStringBuilder masterBuilder = new SqlConnectionStringBuilder(builder.ConnectionString);
+            masterBuilder.AttachDBFilename = string.Empty;
+            masterBuilder.InitialCatalog = "master";
+
+            // A temporary, unique name avoids clashing with any database already
+            // registered in the LocalDB instance; it is detached straight away.
+            string temporaryName = "SCAIS_" + Guid.NewGuid().ToString("N");
+
+            string create =
+                "CREATE DATABASE [" + temporaryName + "] ON PRIMARY " +
+                "(NAME = N'SCAIS', FILENAME = N'" + dataFile.Replace("'", "''") + "') " +
+                "LOG ON (NAME = N'SCAIS_log', FILENAME = N'" + logFile.Replace("'", "''") + "');";
+
+            using (SqlConnection master = new SqlConnection(masterBuilder.ConnectionString))
+            {
+                master.Open();
+
+                using (SqlCommand command = new SqlCommand(create, master))
+                {
+                    command.CommandTimeout = 180;
+                    command.ExecuteNonQuery();
+                }
+
+                using (SqlCommand command = new SqlCommand("EXEC master.dbo.sp_detach_db @dbname = @Name;", master))
+                {
+                    command.Parameters.AddWithValue("@Name", temporaryName);
+                    command.ExecuteNonQuery();
+                }
+            }
+
+            SqlConnection.ClearAllPools();
+        }
+
+        /// <summary>
         /// Connects to the master database and issues CREATE DATABASE when the
-        /// target database does not yet exist.
+        /// target database does not yet exist (used only when the connection string
+        /// names a server database instead of a data file).
         /// </summary>
         private void CreateDatabaseIfMissing(SqlConnectionStringBuilder builder, string databaseName)
         {
@@ -256,7 +377,7 @@ namespace SCAIS.DataAccess
                 return settings.ConnectionString;
             }
 
-            return @"Data Source=(LocalDB)\MSSQLLocalDB;Initial Catalog=SCAIS;Integrated Security=True;MultipleActiveResultSets=True;";
+            return @"Data Source=(LocalDB)\MSSQLLocalDB;AttachDbFilename=|DataDirectory|\SCAIS.mdf;Integrated Security=True;MultipleActiveResultSets=True;Connect Timeout=30;";
         }
     }
 }
