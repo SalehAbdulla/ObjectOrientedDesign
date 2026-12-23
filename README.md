@@ -15,10 +15,10 @@ This repository is the **single source of truth** for the group project. It hold
 | Folder / file | Contents |
 |---|---|
 | `Project Folder-20261014/` | The official assessment paperwork issued by the tutor |
-| `docs/` | The team's plan, design specifications and report working drafts |
-| `src/` | The Visual Studio C# solution (added once implementation starts) |
-| `ea/` | The Sparx Enterprise Architect project file (`.eapx`) |
-| `deliverables/` | Final zipped submission package + demo video link |
+| `docs/` | The team's plan, design specifications, report working drafts and the Word report in `docs/report/word/` |
+| `src/` | The Visual Studio C# solution |
+| `ea/` | The Sparx Enterprise Architect project files (`SCAIS.EAP`, `useCase.EAP`, `sequenceDiagrams.EAP`), the XML to import (`ea/import/`) and the exported diagram images (`ea/diagrams/`) |
+| `deliverables/` | The submission folder `S1G1/`, the zip helper and the demo video |
 
 > **Team rule:** nobody commits directly to `main`. Every member works on
 > `feature/<area>-<initials>` and opens a pull request so the **Lead Integrator**
@@ -75,18 +75,24 @@ Submission zip must be named `S1G1` (Stream 1, Group 1) and contain: Project Rep
 5. [`src/SCAIS/README.md`](src/SCAIS/README.md) — the application's own README: architecture, credentials and the demonstration script.
 6. [`docs/07-verification.md`](docs/07-verification.md) — what was verified and how, including the database checks run against a live engine.
 7. [`docs/09-demo-video-runbook.md`](docs/09-demo-video-runbook.md) — the recording runbook and the read-aloud script for the demonstration video, screen by screen. The same document is also saved as [`09-demo-video-runbook.html`](docs/09-demo-video-runbook.html) (open in a browser, print to PDF) and [`09-demo-video-runbook.docx`](docs/09-demo-video-runbook.docx).
+8. [`docs/video/slides.html`](docs/video/slides.html) — the **slide deck for the video**: 27 slides with the words to read in a band on each slide, and the 35 screenshots of the test run in [`docs/video/screenshots/`](docs/video/screenshots). Open it in a browser and press **F11**.
 
 ### The diagrams (for redrawing in Enterprise Architect)
-8. [`docs/uml/README.md`](docs/uml/README.md) — the diagram index and the EA redraw guide.
-9. The twelve diagram sources are in [`docs/uml/`](docs/uml), each with an element checklist. Rendered PNGs are in [`docs/uml/png/`](docs/uml/png).
-10. [`docs/uml/07-consistency-checklist.md`](docs/uml/07-consistency-checklist.md) — the two consistency marks.
+9. [`docs/uml/README.md`](docs/uml/README.md) — the diagram index and the EA redraw guide.
+10. The twelve diagram sources are in [`docs/uml/`](docs/uml), each with an element checklist. Rendered PNGs are in [`docs/uml/png/`](docs/uml/png). The Enterprise Architect projects and their exported PNGs are in [`ea/`](ea).
+11. [`docs/uml/07-consistency-checklist.md`](docs/uml/07-consistency-checklist.md) — the two consistency marks.
 
 ### The report
-11. [`docs/report/README.md`](docs/report/README.md) — the assembly guide, mapping each section to its marks.
-12. Sections 1 to 7 follow the official template exactly.
+12. [`docs/report/README.md`](docs/report/README.md) — the assembly guide, mapping each section to its marks.
+13. Sections 1 to 7 follow the official template exactly. The Word report is in [`docs/report/word/`](docs/report/word).
+
+### The submission package
+14. [`deliverables/README.md`](deliverables/README.md) — what goes in the submission and how the zip is built. The package itself is [`deliverables/S1G1/`](deliverables/S1G1): the report, the test evidence and screenshots, the EA project files, the C# project, and the placeholder for the video.
+15. [`deliverables/make-S1G1-zip.ps1`](deliverables/make-S1G1-zip.ps1) — once the video is saved in `04 Demo Video`, this script rebuilds `deliverables/S1G1.zip`.
+16. [`deliverables/S1G1/01 Project Report/Test Evidence.md`](deliverables/S1G1/01%20Project%20Report/Test%20Evidence.md) — the nine-step test run, expected against observed, with the screenshot for each step.
 
 ### Earlier drafts
-13. [`docs/06-report-structure.md`](docs/06-report-structure.md) — the original report guide, superseded by `docs/report/`.
+17. [`docs/06-report-structure.md`](docs/06-report-structure.md) — the original report guide, superseded by `docs/report/`.
 
 ---
 

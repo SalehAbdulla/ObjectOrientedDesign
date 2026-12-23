@@ -1,37 +1,21 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
+<html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SCAIS Demonstration Video - Recording Runbook and Script</title>
 <style>
-  :root { --ink:#1c2733; --muted:#5b6b7a; --head:#0f3d63; --say:#fff6e0; --sayline:#d9a13b; --rule:#d8e1ea; }
-  * { box-sizing: border-box; }
-  body { margin:0; background:#eef2f6; color:var(--ink); font-family: "Segoe UI", Calibri, Arial, sans-serif; font-size:17px; line-height:1.55; }
-  main { max-width:960px; margin:0 auto; padding:40px 48px 90px; background:#ffffff; }
-  h1 { font-size:30px; line-height:1.2; color:var(--head); margin:56px 0 10px; }
+  body { margin:0; background:#eef2f6; color:#1c2733; font-family:"Segoe UI",Calibri,Arial,sans-serif; font-size:17px; line-height:1.55; }
+  main { max-width:960px; margin:0 auto; padding:40px 48px 90px; background:#fff; }
+  h1 { font-size:30px; line-height:1.2; color:#0f3d63; margin:56px 0 10px; }
   h1:first-child { margin-top:0; }
-  h2 { font-size:24px; line-height:1.25; color:var(--head); margin:44px 0 6px; padding-top:14px; border-top:4px solid var(--head); }
-  h3 { font-size:15px; letter-spacing:0.08em; text-transform:uppercase; color:#8a6410; margin:22px 0 4px; }
-  p { margin:10px 0; }
-  code { font-family: Consolas, "Courier New", monospace; font-size:0.9em; background:#eef2f6; padding:1px 5px; border-radius:3px; }
-  ul { margin:8px 0 16px 0; padding-left:26px; }
-  li { margin:6px 0; }
-  .say { background:var(--say); border-left:9px solid var(--sayline); border-radius:0 6px 6px 0; margin:10px 0; padding:12px 20px; font-size:20px; line-height:1.6; }
-  .say p { margin:7px 0; }
-  hr { border:0; border-top:1px solid var(--rule); margin:30px 0; }
-  @page { margin: 16mm 15mm; }
-  @media print {
-    body { background:#ffffff; font-size:12.5pt; }
-    main { max-width:none; padding:0; }
-    h2 { break-before: page; }
-    .say, li { break-inside: avoid; }
-    hr { display:none; }
-  }
-</style>
-</head>
-<body>
-<main>
+  h2 { font-size:24px; color:#0f3d63; margin:44px 0 6px; padding-top:14px; border-top:4px solid #0f3d63; }
+  h3 { font-size:15px; letter-spacing:.08em; text-transform:uppercase; color:#8a6410; margin:22px 0 4px; }
+  code { font-family:Consolas,monospace; font-size:.9em; background:#eef2f6; padding:1px 5px; border-radius:3px; }
+  ul { margin:8px 0 16px 0; padding-left:26px; } li { margin:6px 0; }
+  .say { background:#fff6e0; border-left:9px solid #d9a13b; border-radius:0 6px 6px 0; margin:10px 0; padding:12px 20px; font-size:20px; line-height:1.6; } .say p { margin:7px 0; }
+  hr { border:0; border-top:1px solid #d8e1ea; margin:30px 0; }
+  @page { margin:16mm 15mm; }
+  @media print { body { background:#fff; font-size:12.5pt; } main { max-width:none; padding:0; } h2 { break-before:page; } .say, li { break-inside:avoid; } hr { display:none; } }
+</style></head><body><main>
 <h1>SCAIS Demonstration Video — Recording Runbook and Script</h1>
 <p><strong>Project:</strong> SCAIS — Smart Course Advising Information System</p>
 <p><strong>Client and course:</strong> Bahrain Institute of Technology — IT7006 Object Oriented Design</p>
@@ -148,8 +132,8 @@
 </div>
 <h2>Scene 5 — Adviser: review, approve, audit log — 4:30 to 5:50</h2>
 <p><strong>SCREEN</strong> — the sign-in window, the adviser dashboard, &quot;Course plans awaiting your decision&quot;, then File Explorer and Notepad.</p>
-<p><strong>DO</strong> — close the record screen, press <strong>Sign out</strong> and confirm. Sign in as <code>adviser02</code> with <code>Adviser@123</code>, press OK on the welcome. Press <strong>Review submitted course plans</strong>. Select the row for <strong>Sara Ahmed Jassim</strong>. Point at the Courses requested grid. Click the remark box and type: <code>Approved. Good choice - IT107 also opens IT220 next semester.</code> Press <strong>Approve plan</strong>, confirm Yes, press OK. Close the review screen, switch to File Explorer on <code>bin\Debug\net48\</code>, double-click <code>SCAIS-audit.log</code>, and point at the last line in Notepad.</p>
-<p><strong>EXPECT</strong> — after signing in as adviser02 the status bar reads &quot;Signed in as adviser02.&quot; and the top right shows an unread message. The review screen has one row for Sara Ahmed Jassim with 1 course and 3 credits. After approving, a message box says the plan has been approved, the queue is empty (&quot;Nothing is awaiting your decision.&quot;), and <code>SCAIS-audit.log</code> appears in the folder with a last line made of: date and time, request number, student 2, Approved, courses 1, credits 3.</p>
+<p><strong>DO</strong> — close the record screen, press <strong>Sign out</strong> and confirm. Sign in as <code>adviser02</code> with <code>Adviser@123</code>, press OK on the welcome. Press <strong>Review submitted course plans</strong>. Select the row whose Student is <strong>Sara Ahmed Jassim</strong> (the queue also holds one earlier seeded plan, plan 14 for Lulwa Yaqoob). Point at the Courses requested grid. Click the remark box and type: <code>Approved. Good choice - IT107 also opens IT220 next semester.</code> Press <strong>Approve plan</strong>, confirm Yes, press OK. Close the review screen, switch to File Explorer on <code>bin\Debug\net48\</code>, double-click <code>SCAIS-audit.log</code>, and point at the last line in Notepad.</p>
+<p><strong>EXPECT</strong> — after signing in as adviser02 the status bar reads &quot;Signed in as adviser02.&quot; and the top right shows an unread message. The review screen lists two plans in plan order: plan 14 <strong>Lulwa Yaqoob</strong> (the seeded plan) and plan 21 <strong>Sara Ahmed Jassim</strong> — 1 course, 3 credits, submitted today. After approving Sara&apos;s plan, a message box says the plan has been approved, the queue drops to the seeded plan (&quot;1 plan(s) awaiting your decision.&quot;), and <code>SCAIS-audit.log</code> appears in the folder with two lines — the submission and the approval — each naming request 21, student 2, courses 1, credits 3.</p>
 <h3>Read aloud</h3>
 <div class="say">
 <p>I sign out, and sign in as adviser02, Dr Ahmed Al Khalifa, who is student02&apos;s adviser.</p>
@@ -160,7 +144,7 @@
 <h2>Scene 6 — Student sees the decision — 5:50 to 6:30</h2>
 <p><strong>SCREEN</strong> — the student dashboard, &quot;My messages&quot;, &quot;My academic record&quot;.</p>
 <p><strong>DO</strong> — close Notepad, return to SCAIS, press <strong>Sign out</strong>, sign in again as <code>student02</code> with <code>Student@123</code>. Point at the top right of the dashboard. Press <strong>View my messages</strong>, point at the new message and read the remark, press <strong>Mark all as read</strong>, press Close. Press <strong>My academic record and course plans</strong> and, on the <strong>My record</strong> tab, point at the new IT107 row marked Pending.</p>
-<p><strong>EXPECT</strong> — &quot;1 unread message(s)&quot; at the top right; the messages grid has a new row carrying the remark; after Mark all as read the label shows &quot;No unread messages&quot;; the My record grid now includes IT107 Computer Networks with status Pending.</p>
+<p><strong>EXPECT</strong> — &quot;2 unread message(s)&quot; at the top right; the messages grid has two new rows — the submission notice (&quot;Course plan #21 was submitted to your adviser for review.&quot;) and the approval carrying the remark; after Mark all as read the label shows &quot;No unread messages&quot;; the My record grid now includes IT107 Computer Networks with status Pending, and the summary counts two pending courses.</p>
 <h3>Read aloud</h3>
 <div class="say">
 <p>Back as student02, the dashboard now reports an unread message. It was written by the second observer, the notification observer, at the moment the plan was approved — the review screen knows nothing about it. The message carries my adviser&apos;s remark.</p>
@@ -272,6 +256,4 @@
 <li><strong>Total</strong> — about 1,365 spoken words: about 9 minutes of speech, about 10 minutes with the clicks.</li>
 </ul>
 <p>If that is longer than the brief allows, cut Scene 2 to one sentence, skip the user-account and assign-advisees visits in Scene 7, and use Appendix B for the demo itself.</p>
-</main>
-</body>
-</html>
+</main></body></html>

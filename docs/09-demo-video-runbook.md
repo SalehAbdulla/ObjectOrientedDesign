@@ -165,9 +165,9 @@ Start the recording, take a breath, and go.
 
 **SCREEN** — the sign-in window, the adviser dashboard, "Course plans awaiting your decision", then File Explorer and Notepad.
 
-**DO** — close the record screen, press **Sign out** and confirm. Sign in as `adviser02` with `Adviser@123`, press OK on the welcome. Press **Review submitted course plans**. Select the row for **Sara Ahmed Jassim**. Point at the Courses requested grid. Click the remark box and type: `Approved. Good choice - IT107 also opens IT220 next semester.` Press **Approve plan**, confirm Yes, press OK. Close the review screen, switch to File Explorer on `bin\Debug\net48\`, double-click `SCAIS-audit.log`, and point at the last line in Notepad.
+**DO** — close the record screen, press **Sign out** and confirm. Sign in as `adviser02` with `Adviser@123`, press OK on the welcome. Press **Review submitted course plans**. Select the row whose Student is **Sara Ahmed Jassim** (the queue also holds one earlier seeded plan, plan 14 for Lulwa Yaqoob). Point at the Courses requested grid. Click the remark box and type: `Approved. Good choice - IT107 also opens IT220 next semester.` Press **Approve plan**, confirm Yes, press OK. Close the review screen, switch to File Explorer on `bin\Debug\net48\`, double-click `SCAIS-audit.log`, and point at the last line in Notepad.
 
-**EXPECT** — after signing in as adviser02 the status bar reads "Signed in as adviser02." and the top right shows an unread message. The review screen has one row for Sara Ahmed Jassim with 1 course and 3 credits. After approving, a message box says the plan has been approved, the queue is empty ("Nothing is awaiting your decision."), and `SCAIS-audit.log` appears in the folder with a last line made of: date and time, request number, student 2, Approved, courses 1, credits 3.
+**EXPECT** — after signing in as adviser02 the status bar reads "Signed in as adviser02." and the top right shows an unread message. The review screen lists two plans in plan order: plan 14 **Lulwa Yaqoob** (the seeded plan) and plan 21 **Sara Ahmed Jassim** — 1 course, 3 credits, submitted today. After approving Sara's plan, a message box says the plan has been approved, the queue drops to the seeded plan ("1 plan(s) awaiting your decision."), and `SCAIS-audit.log` appears in the folder with two lines — the submission and the approval — each naming request 21, student 2, courses 1, credits 3.
 
 ### Read aloud
 
@@ -185,7 +185,7 @@ Start the recording, take a breath, and go.
 
 **DO** — close Notepad, return to SCAIS, press **Sign out**, sign in again as `student02` with `Student@123`. Point at the top right of the dashboard. Press **View my messages**, point at the new message and read the remark, press **Mark all as read**, press Close. Press **My academic record and course plans** and, on the **My record** tab, point at the new IT107 row marked Pending.
 
-**EXPECT** — "1 unread message(s)" at the top right; the messages grid has a new row carrying the remark; after Mark all as read the label shows "No unread messages"; the My record grid now includes IT107 Computer Networks with status Pending.
+**EXPECT** — "2 unread message(s)" at the top right; the messages grid has two new rows — the submission notice ("Course plan #21 was submitted to your adviser for review.") and the approval carrying the remark; after Mark all as read the label shows "No unread messages"; the My record grid now includes IT107 Computer Networks with status Pending, and the summary counts two pending courses.
 
 ### Read aloud
 

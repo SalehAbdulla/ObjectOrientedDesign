@@ -24,6 +24,17 @@ packages/
 # Visual Studio Code
 .vscode/
 
+# The submission zip is rebuilt from deliverables\S1G1 by deliverables\make-S1G1-zip.ps1
+deliverables/*.zip
+
+# The copies inside the submission folder are assembled by
+# deliverables\build-S1G1-folder.ps1; the originals are tracked where they live.
+deliverables/S1G1/01 Project Report/Screenshots/
+deliverables/S1G1/01 Project Report/SCAIS Project Report.docx
+deliverables/S1G1/02 EA Project File/
+deliverables/S1G1/03 C# Project/
+deliverables/S1G1/Work Distribution Plan.md
+
 # NOTE: Do NOT ignore *.mdf / *.ldf.
 # The assignment requires the SQL Server LocalDB database file to be shipped
 # inside the Visual Studio project, so those files must be committed.
