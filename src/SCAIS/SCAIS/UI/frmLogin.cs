@@ -66,7 +66,7 @@ namespace SCAIS.UI
             this.FormBorderStyle = FormBorderStyle.FixedDialog;
             this.MaximizeBox = false;
             this.MinimizeBox = false;
-            this.ClientSize = new Size(520, 430);
+            this.ClientSize = new Size(720, 470);
 
             this.Controls.Add(UiTheme.CreateHeader("Smart Course Advising Information System"));
 

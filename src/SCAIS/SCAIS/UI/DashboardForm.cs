@@ -182,6 +182,13 @@ namespace SCAIS.UI
             this.menuPanel.BackColor = Color.WhiteSmoke;
             this.Controls.Add(this.menuPanel);
 
+            // Docking is resolved from the end of the Controls collection backwards, so a
+            // Dock = Fill panel that is added last takes the whole client area and is then
+            // overlapped by the top and bottom strips: the first menu item ends up behind
+            // the header. Bringing the fill panel to the front of the z-order makes it the
+            // last panel laid out, so it fills exactly what the strips leave over.
+            this.menuPanel.BringToFront();
+
             this.Load += this.OnShellLoaded;
         }
 

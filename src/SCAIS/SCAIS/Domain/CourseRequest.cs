@@ -28,8 +28,8 @@ namespace SCAIS.Domain
     /// </remarks>
     public class CourseRequest
     {
-        /// <summary>Primary key of the CourseRequests row.</summary>
-        private readonly int requestId;
+        /// <summary>Primary key of the CourseRequests row, or zero until the plan is saved.</summary>
+        private int requestId;
 
         /// <summary>The student who prepared the plan.</summary>
         private readonly int studentId;
@@ -73,6 +73,17 @@ namespace SCAIS.Domain
         public int RequestId
         {
             get { return this.requestId; }
+        }
+
+        /// <summary>
+        /// Records the key the database generated for this plan. Called by the data layer
+        /// straight after the insert, so that the student's message and the audit line
+        /// quote the real request number rather than zero.
+        /// </summary>
+        /// <param name="id">The generated CourseRequests key.</param>
+        internal void AssignRequestId(int id)
+        {
+            this.requestId = id;
         }
 
         /// <summary>Gets the student who owns the plan.</summary>

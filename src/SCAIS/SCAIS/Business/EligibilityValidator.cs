@@ -149,6 +149,7 @@ namespace SCAIS.Business
             }
 
             List<string> failures = new List<string>();
+            string blockedPrefix = EligibilityResult.BlockedPrefix + ": ";
 
             for (int index = 0; index < this.rules.Count; index++)
             {
@@ -157,9 +158,20 @@ namespace SCAIS.Business
 
                 if (result == null || !result.IsEligible)
                 {
-                    failures.Add(result == null
+                    string reason = result == null
                         ? rule.RuleName + ": returned no verdict"
-                        : result.Reason);
+                        : result.Reason;
+
+                    // A rule's own refusal already starts with the "Blocked: " marker (see
+                    // EligibilityResult.Fail). The marker is stripped here so that the
+                    // combined note reads "Blocked: Prerequisite - ..." rather than
+                    // "Blocked: Blocked: Prerequisite - ...".
+                    if (reason.StartsWith(blockedPrefix, StringComparison.Ordinal))
+                    {
+                        reason = reason.Substring(blockedPrefix.Length);
+                    }
+
+                    failures.Add(reason);
                 }
             }
 
@@ -170,8 +182,7 @@ namespace SCAIS.Business
 
             // The note stored against a requested course must begin with "Blocked" so
             // that CourseRequestLine can report the verdict without another column.
-            return new EligibilityResult(false,
-                EligibilityResult.BlockedPrefix + ": " + string.Join("; ", failures.ToArray()));
+            return new EligibilityResult(false, blockedPrefix + string.Join("; ", failures.ToArray()));
         }
 
         /// <summary>

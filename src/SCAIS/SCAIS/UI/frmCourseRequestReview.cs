@@ -107,6 +107,29 @@ namespace SCAIS.UI
             public string Submitted { get; set; }
         }
 
+        /// <summary>
+        /// A flattened view of one requested course. The domain line exposes a
+        /// <see cref="Course"/> object and a verdict note, so the screen projects it into
+        /// this row type; a grid can only bind to properties, not to a nested object.
+        /// </summary>
+        private class PlanLineRow
+        {
+            /// <summary>Gets or sets the course code.</summary>
+            public string Code { get; set; }
+
+            /// <summary>Gets or sets the course title.</summary>
+            public string Title { get; set; }
+
+            /// <summary>Gets or sets the credit hours.</summary>
+            public int CreditHours { get; set; }
+
+            /// <summary>Gets or sets the verdict as text.</summary>
+            public string Eligibility { get; set; }
+
+            /// <summary>Gets or sets the explanation behind the verdict.</summary>
+            public string Reason { get; set; }
+        }
+
         /// <summary>Builds the controls.</summary>
         private void BuildInterface()
         {
@@ -234,12 +257,25 @@ namespace SCAIS.UI
         {
             CourseRequest request = this.SelectedRequest();
 
+            List<PlanLineRow> rows = new List<PlanLineRow>();
+
             this.gridLines.DataSource = null;
 
             if (request != null)
             {
-                this.gridLines.DataSource = new List<CourseRequestLine>(request.Lines);
+                foreach (CourseRequestLine line in request.Lines)
+                {
+                    PlanLineRow row = new PlanLineRow();
+                    row.Code = line.Course == null ? string.Empty : line.Course.Code;
+                    row.Title = line.Course == null ? string.Empty : line.Course.Title;
+                    row.CreditHours = line.Course == null ? 0 : line.Course.CreditHours;
+                    row.Eligibility = line.IsEligible ? "Eligible" : "Blocked";
+                    row.Reason = line.EligibilityNote ?? string.Empty;
+                    rows.Add(row);
+                }
             }
+
+            this.gridLines.DataSource = rows;
         }
 
         /// <summary>

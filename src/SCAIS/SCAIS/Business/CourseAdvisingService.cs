@@ -178,11 +178,19 @@ namespace SCAIS.Business
 
             this.AttachObservers(request);
 
+            // The plan is stored first so that it carries its database key before the
+            // transition is announced: the student's message and the audit line quote the
+            // request number, and the observers read it at the moment of the change.
+            if (!this.requests.Add(request))
+            {
+                return false;
+            }
+
             // The domain object performs the transition and, because the observers are
             // attached, the transition itself is what produces the notification.
             request.Submit();
 
-            return this.requests.Add(request);
+            return this.requests.Update(request);
         }
 
         /// <summary>

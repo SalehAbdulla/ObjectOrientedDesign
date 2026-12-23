@@ -43,12 +43,22 @@ SELECT  u.UserId, u.Username, u.PasswordHash, u.FullName, u.Email, u.Role, u.IsA
         a.Department            AS Department,
         a.Office                AS Office,
         ad.AdminId              AS AdminId,
-        ad.AccessLevel          AS AccessLevel
+        ad.AccessLevel          AS AccessLevel,
+        advu.UserId             AS StudentAdviserUserId,
+        advu.Username           AS StudentAdviserUsername,
+        advu.PasswordHash       AS StudentAdviserPasswordHash,
+        advu.FullName           AS StudentAdviserFullName,
+        advu.Email              AS StudentAdviserEmail,
+        advu.IsActive           AS StudentAdviserIsActive,
+        adv.Department          AS StudentAdviserDepartment,
+        adv.Office              AS StudentAdviserOffice
 FROM         dbo.Users           AS u
 LEFT JOIN    dbo.Students        AS s  ON s.UserId  = u.UserId
 LEFT JOIN    dbo.Specializations AS sp ON sp.SpecializationId = s.SpecializationId
 LEFT JOIN    dbo.Advisers        AS a  ON a.UserId  = u.UserId
-LEFT JOIN    dbo.Administrators  AS ad ON ad.UserId = u.UserId";
+LEFT JOIN    dbo.Administrators  AS ad ON ad.UserId = u.UserId
+LEFT JOIN    dbo.Advisers        AS adv  ON adv.AdviserId = s.AdviserId
+LEFT JOIN    dbo.Users           AS advu ON advu.UserId   = adv.UserId";
 
         /// <inheritdoc />
         public override User GetById(int id)
@@ -243,6 +253,26 @@ LEFT JOIN    dbo.Administrators  AS ad ON ad.UserId = u.UserId";
                     ToInt(reader, "SpecializationId"),
                     ToText(reader, "SpecializationName"),
                     ToText(reader, "SpecializationDescription"));
+            }
+
+            // A student's adviser is part of the student's academic position: the
+            // dashboard names the adviser, and a plan is queued against the adviser's id,
+            // so the adviser account is joined and attached here.
+            if (student != null && !IsNull(reader, "StudentAdviserId"))
+            {
+                UserRecord adviserRecord = new UserRecord();
+                adviserRecord.UserId = ToInt(reader, "StudentAdviserUserId");
+                adviserRecord.Username = ToText(reader, "StudentAdviserUsername");
+                adviserRecord.PasswordHash = ToText(reader, "StudentAdviserPasswordHash");
+                adviserRecord.FullName = ToText(reader, "StudentAdviserFullName");
+                adviserRecord.Email = ToText(reader, "StudentAdviserEmail");
+                adviserRecord.Role = UserRole.Adviser;
+                adviserRecord.IsActive = ToBool(reader, "StudentAdviserIsActive");
+                adviserRecord.RoleRecordId = ToInt(reader, "StudentAdviserId");
+                adviserRecord.Department = ToText(reader, "StudentAdviserDepartment");
+                adviserRecord.Office = ToText(reader, "StudentAdviserOffice");
+
+                student.Adviser = (Adviser)UserFactory.Create(adviserRecord);
             }
 
             return user;

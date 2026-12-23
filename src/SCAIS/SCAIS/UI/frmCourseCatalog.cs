@@ -93,6 +93,9 @@ namespace SCAIS.UI
             this.lblStatus.Padding = new Padding(12, 6, 0, 0);
             this.Controls.Add(this.lblStatus);
 
+            // The Fill tab control must be the last panel laid out (see DashboardForm).
+            tabs.BringToFront();
+
             this.Load += this.OnLoad;
         }
 
@@ -100,8 +103,7 @@ namespace SCAIS.UI
         /// <returns>The configured tab page.</returns>
         private TabPage BuildCoursesTab()
         {
-            TabPage page = new TabPage("Courses");
-            page.BackColor = Color.WhiteSmoke;
+            TabPage page = CreatePage("Courses");
 
             this.gridCourses = UiTheme.CreateGrid();
             this.gridCourses.Location = new Point(12, 12);
@@ -176,8 +178,7 @@ namespace SCAIS.UI
         /// <returns>The configured tab page.</returns>
         private TabPage BuildRulesTab()
         {
-            TabPage page = new TabPage("Prerequisite and corequisite rules");
-            page.BackColor = Color.WhiteSmoke;
+            TabPage page = CreatePage("Prerequisite and corequisite rules");
 
             Label note = UiTheme.CreateLabel(
                 "A rule states that one course depends on another. Prerequisite means it must be " +
@@ -245,6 +246,21 @@ namespace SCAIS.UI
             refresh.Location = new Point(316, 454);
             page.Controls.Add(refresh);
 
+            return page;
+        }
+
+        /// <summary>
+        /// Creates a tab page that already has the size it will have at run time, so the
+        /// anchored grids measure their gaps against the real page (see
+        /// frmMyAcademicRecord.CreatePage for why that matters).
+        /// </summary>
+        /// <param name="title">The tab caption.</param>
+        /// <returns>The configured tab page.</returns>
+        private static TabPage CreatePage(string title)
+        {
+            TabPage page = new TabPage(title);
+            page.BackColor = Color.WhiteSmoke;
+            page.Size = new Size(952, 533);
             return page;
         }
 

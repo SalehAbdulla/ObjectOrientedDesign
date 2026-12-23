@@ -191,6 +191,10 @@ INNER JOIN  dbo.Courses            AS c ON c.CourseId = l.CourseId";
                     return false;
                 }
 
+                // The plan now has its stored key, so the observers that the submission
+                // notified quote the real request number.
+                entity.AssignRequestId(requestId);
+
                 foreach (CourseRequestLine line in entity.Lines)
                 {
                     using (SqlCommand command = new SqlCommand(
