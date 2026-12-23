@@ -55,21 +55,34 @@
     gap: 26px;
     align-items: center;
     justify-content: center;
+    overflow: hidden;
   }
   .shot {
     max-width: 100%;
     max-height: 100%;
+    object-fit: contain;
     border: 1px solid var(--line);
     border-radius: 8px;
     box-shadow: 0 10px 26px rgba(15, 61, 99, 0.18);
     background: #fff;
   }
   .shot.tall { max-height: 100%; }
-  .col { display: flex; flex-direction: column; gap: 14px; align-items: center; justify-content: center; min-width: 0; }
+  .col {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    align-items: center;
+    justify-content: center;
+    min-width: 0;
+    height: 100%;
+    max-height: 100%;
+  }
+  .col img.shot { flex: 1 1 auto; min-height: 0; }
+  .col .caption { flex: 0 0 auto; }
   ul { margin: 0; padding-left: 26px; font-size: 23px; line-height: 1.45; }
   li { margin: 6px 0; }
-  .two { display: flex; gap: 22px; align-items: center; justify-content: center; width: 100%; }
-  .two img { max-width: 48.5%; max-height: 100%; }
+  .two { display: flex; gap: 22px; align-items: center; justify-content: center; width: 100%; height: 100%; }
+  .two img { max-width: 48.5%; max-height: 100%; min-height: 0; object-fit: contain; }
   .caption { font-size: 17px; color: var(--muted); text-align: center; }
   .say {
     flex: 0 0 auto;
@@ -163,7 +176,7 @@
 <section class="slide">
   <div class="kicker">UML design · use cases</div>
   <h2>Three actors, twenty-one use cases</h2>
-  <div class="body"><div class="col"><img class="shot" src="../../ea/diagrams/01 Use Case Diagram.png" alt="Use case diagram"><div class="caption">Enterprise Architect: Use Case Diagram</div></div></div>
+  <div class="body"><div class="col"><img class="shot" src="../../ea/diagrams/01%20Use%20Case%20Diagram.png" alt="Use case diagram"><div class="caption">Enterprise Architect: Use Case Diagram</div></div></div>
   <div class="say"><b>READ ALOUD</b>Here is the design. The use case model has three actors (administrator, adviser and student) and twenty-one use cases.</div>
 </section>
 
@@ -171,7 +184,7 @@
 <section class="slide">
   <div class="kicker">UML design · domain model</div>
   <h2>User is abstract: Student, Adviser and Administrator inherit from it</h2>
-  <div class="body"><div class="col"><img class="shot" src="../../ea/diagrams/03 Class Diagram - Domain Model.png" alt="Domain class diagram"><div class="caption">Enterprise Architect: Domain Model</div></div></div>
+  <div class="body"><div class="col"><img class="shot" src="../../ea/diagrams/03%20Class%20Diagram%20-%20Domain%20Model.png" alt="Domain class diagram"><div class="caption">Enterprise Architect: Domain Model</div></div></div>
   <div class="say"><b>READ ALOUD</b>The domain model is where the object-oriented design lives. User is an abstract class, and Student, Adviser and Administrator inherit from it, each overriding the same profile and dashboard methods. CourseRequest is the aggregate for a course plan, holding CourseRequestLine objects, and Enrollment records one course's status as completed, in progress or pending.</div>
 </section>
 
@@ -179,7 +192,7 @@
 <section class="slide">
   <div class="kicker">UML design · services, interfaces, data layer</div>
   <h2>Services talk to interfaces: the data layer is eight repositories</h2>
-  <div class="body"><div class="col"><img class="shot" src="../../ea/diagrams/04 Class Diagram - Services Interfaces Data Layer.png" alt="Services class diagram"><div class="caption">Enterprise Architect: Services, interfaces and data layer</div></div></div>
+  <div class="body"><div class="col"><img class="shot" src="../../ea/diagrams/04%20Class%20Diagram%20-%20Services%20Interfaces%20Data%20Layer.png" alt="Services class diagram"><div class="caption">Enterprise Architect: Services, interfaces and data layer</div></div></div>
   <div class="say"><b>READ ALOUD</b>Beside the domain are the service classes that run the use cases, the interfaces they depend on, and the data layer: eight repositories over one database manager.</div>
 </section>
 
@@ -187,7 +200,7 @@
 <section class="slide">
   <div class="kicker">Database design</div>
   <h2>Thirteen tables, third normal form, fifteen or more seeded rows in every table</h2>
-  <div class="body"><div class="col"><img class="shot" src="../../ea/diagrams/06 ERD - SCAIS Database.png" alt="ERD"><div class="caption">Enterprise Architect: Entity Relationship Diagram</div></div></div>
+  <div class="body"><div class="col"><img class="shot" src="../../ea/diagrams/06%20ERD%20-%20SCAIS%20Database.png" alt="ERD"><div class="caption">Enterprise Architect: Entity Relationship Diagram</div></div></div>
   <div class="say"><b>READ ALOUD</b>The database has thirteen tables in third normal form, with at least fifteen seeded rows in every table.</div>
 </section>
 
