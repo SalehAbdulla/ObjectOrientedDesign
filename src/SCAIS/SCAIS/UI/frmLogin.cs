@@ -66,7 +66,7 @@ namespace SCAIS.UI
             this.FormBorderStyle = FormBorderStyle.FixedDialog;
             this.MaximizeBox = false;
             this.MinimizeBox = false;
-            this.ClientSize = new Size(720, 470);
+            this.ClientSize = new Size(720, 500);
 
             this.Controls.Add(UiTheme.CreateHeader("Smart Course Advising Information System"));
 
@@ -121,7 +121,9 @@ namespace SCAIS.UI
                 "    student             student01 / Student@123");
             hint.ForeColor = Color.DimGray;
             hint.Location = new Point(40, 352);
-            hint.MaximumSize = new Size(440, 60);
+            // The height is left uncapped: four lines of text are taller than the 60 that
+            // was set here, and the fourth line (the student account) was cut off.
+            hint.MaximumSize = new Size(440, 0);
             this.Controls.Add(hint);
 
             this.AcceptButton = signIn;
