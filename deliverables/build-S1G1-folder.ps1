@@ -49,9 +49,25 @@ foreach ($junk in 'SCAIS\bin', 'SCAIS\obj', 'SCAIS\.vs') {
 }
 
 # 04 Demo Video ---------------------------------------------------------------
-# The folder holds the placeholder and, once recorded, S1G1-demo-video.mp4. Nothing to copy.
+# The slides and the script travel with the video, so whoever records can open them from
+# this folder. The deck is the docs/video deck with the diagram paths made local; the
+# screenshots and the four diagrams it shows are copied next to it.
 $r4 = Join-Path $out '04 Demo Video'
 New-Item -ItemType Directory -Force -Path $r4 | Out-Null
+Copy-Item -LiteralPath (Join-Path $repo 'docs\video\Script.md')   -Destination (Join-Path $r4 'Script.md')   -Force
+Copy-Item -LiteralPath (Join-Path $repo 'docs\video\Script.html') -Destination (Join-Path $r4 'Script.html') -Force
+$slidesHtml = Get-Content -LiteralPath (Join-Path $repo 'docs\video\slides.html') -Raw -Encoding UTF8
+$slidesHtml = $slidesHtml.Replace('src="../../ea/diagrams/', 'src="diagrams/')
+[System.IO.File]::WriteAllText((Join-Path $r4 'slides.html'), $slidesHtml, (New-Object System.Text.UTF8Encoding($false)))
+$vShots = Join-Path $r4 'screenshots'
+New-Item -ItemType Directory -Force -Path $vShots | Out-Null
+Copy-Item -Path (Join-Path $repo 'docs\video\screenshots\*.png') -Destination $vShots -Force
+$vDiag = Join-Path $r4 'diagrams'
+New-Item -ItemType Directory -Force -Path $vDiag | Out-Null
+foreach ($d in '01 Use Case Diagram.png', '03 Class Diagram - Domain Model.png',
+               '04 Class Diagram - Services Interfaces Data Layer.png', '06 ERD - SCAIS Database.png') {
+    Copy-Item -LiteralPath (Join-Path $repo ('ea\diagrams\' + $d)) -Destination $vDiag -Force
+}
 
 # Work distribution plan ------------------------------------------------------
 Copy-Item -LiteralPath (Join-Path $repo 'docs\05-work-distribution.md') `
@@ -62,5 +78,6 @@ Write-Host ('  report + screenshots : ' + (Get-ChildItem $shots -Filter *.png).C
 Write-Host ('  EA project files     : ' + (Get-ChildItem $r2 -File).Count + ' projects, ' + (Get-ChildItem $imp).Count + ' import files, ' + (Get-ChildItem $png).Count + ' diagrams')
 Write-Host ('  C# project           : ' + (Get-ChildItem -Recurse -File $r3 | Measure-Object).Count + ' files')
 Write-Host ('  mdf inside project   : ' + (Test-Path (Join-Path $r3 'SCAIS\Database\SCAIS.mdf')))
+Write-Host ('  video folder         : slides.html, Script.md, Script.html, ' + (Get-ChildItem $vShots -Filter *.png).Count + ' screenshots, ' + (Get-ChildItem $vDiag -Filter *.png).Count + ' diagrams')
 $video = Get-ChildItem -Path $r4 -File | Where-Object { $_.Extension -in '.mp4', '.mov', '.mkv', '.webm', '.avi' }
 Write-Host ('  demo video           : ' + $(if ($video) { $video[0].Name } else { 'not recorded yet' }))

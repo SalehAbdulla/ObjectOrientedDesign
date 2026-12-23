@@ -79,7 +79,12 @@ video is not in `04 Demo Video` yet.
 
 ### 04 Demo Video
 
-Empty until the video is recorded. See the steps above.
+The folder the video goes into, and it carries the recording material with it:
+
+- `slides.html` — the slide deck (the same 27 slides; open it in a browser, **F11**), with the
+  screenshots and the four UML diagrams it shows in `screenshots/` and `diagrams/` beside it
+- `Script.md`, `Script.html` — the script numbered by slide
+- `S1G1-demo-video.mp4` — **to be recorded**; save it here under that name
 
 ### Work Distribution Plan
 

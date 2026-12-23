@@ -34,6 +34,13 @@ deliverables/S1G1/01 Project Report/SCAIS Project Report.docx
 deliverables/S1G1/02 EA Project File/
 deliverables/S1G1/03 C# Project/
 deliverables/S1G1/Work Distribution Plan.md
+deliverables/S1G1/04 Demo Video/screenshots/
+deliverables/S1G1/04 Demo Video/diagrams/
+deliverables/S1G1/04 Demo Video/*.mp4
+deliverables/S1G1/04 Demo Video/*.mov
+deliverables/S1G1/04 Demo Video/*.mkv
+deliverables/S1G1/04 Demo Video/*.webm
+deliverables/S1G1/04 Demo Video/*.avi
 
 # NOTE: Do NOT ignore *.mdf / *.ldf.
 # The assignment requires the SQL Server LocalDB database file to be shipped

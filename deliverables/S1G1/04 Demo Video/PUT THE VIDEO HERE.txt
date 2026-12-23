@@ -8,5 +8,11 @@ Then run the zip script from the deliverables folder:
 
 That rebuilds deliverables\S1G1.zip with this video inside it.
 
-How to record: docs\video\slides.html (the slide deck, read the blue band on each slide)
-and docs\09-demo-video-runbook.md (the same script as a document, with the recording setup).
+How to record: the slides and the script are in this folder.
+
+    slides.html   the 27-slide deck - open it in a browser, F11 for full screen,
+                  right arrow for the next slide; read the blue band on each slide
+    Script.md     the script written out by slide number
+    Script.html   the same, printable
+
+The clicks, expected results and recording setup are in docs\09-demo-video-runbook.md.
