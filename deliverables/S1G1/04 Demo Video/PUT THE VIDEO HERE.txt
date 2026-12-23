@@ -1,0 +1,12 @@
+Record the demonstration video and save it in this folder as:
+
+    S1G1-demo-video.mp4
+
+Then run the zip script from the deliverables folder:
+
+    powershell -ExecutionPolicy Bypass -File deliverables\make-S1G1-zip.ps1
+
+That rebuilds deliverables\S1G1.zip with this video inside it.
+
+How to record: docs\video\slides.html (the slide deck, read the blue band on each slide)
+and docs\09-demo-video-runbook.md (the same script as a document, with the recording setup).
