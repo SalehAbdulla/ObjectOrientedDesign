@@ -75,16 +75,37 @@ ALL CHECKS PASSED
 
 ---
 
-## 2. Compilation verification
+## 2. Build and run verification on Windows
 
-The solution is compiled with the .NET Framework 4.8 reference assemblies, which
-means the compiler is checking against the real .NET Framework 4.8 surface area
-(the same reference assemblies Visual Studio uses).
+The solution was built and executed on Windows 11 with Visual Studio 18 Community (MSBuild,
+.NET Framework 4.8). This closes the gaps an earlier draft of this document listed as open.
 
-- Domain and interface layers: **build succeeded, 0 errors, 0 warnings**
+```
+MSBuild.exe src\SCAIS\SCAIS.sln /p:Configuration=Debug /p:Platform="Any CPU"
+    SCAIS -> src\SCAIS\SCAIS\bin\Debug\net48\SCAIS.exe            0 errors
 
-This is recorded so that the report can state honestly that the code was
-compiled against .NET Framework 4.8 and not merely written.
+SCAIS.exe started
+    window shown:  "SCAIS - Sign in"                              responding
+    Database\SCAIS.mdf        8,388,608 bytes                     created on the first run
+    Database\SCAIS_log.ldf    8,388,608 bytes                     created on the first run
+```
+
+Row counts read back from that live LocalDB database. Every table is above the
+15-record minimum and the counts match the seed exactly:
+
+```
+Administrators 15   Advisers 15        CourseOfferings 40   CourseRequestLines 45
+CourseRequests 20   Courses 30         Enrollments 160      Notifications 25
+Prerequisites 22    Semesters 15       Specializations 15   Students 30
+Users 40
+```
+
+| Observed | What it demonstrates |
+|---|---|
+| The solution builds with 0 errors | The C# in the repository compiles against the real .NET Framework 4.8 reference assemblies, not only in theory |
+| Start-up reaches the sign-in window | `DatabaseManager.EnsureDatabase()` ran before the login form, attached the database and applied the schema — otherwise `Program.PrepareDatabase` would have shown its error box instead |
+| `SCAIS.mdf` created inside the project's `Database` folder | The brief's "local data file inside the project" is met, and the file travels with the repository |
+| 13 tables, every count at least 15, counts equal to the seed | The embedded schema and seed scripts apply cleanly through ADO.NET against local LocalDB, not only in the Docker engine of section 1 |
 
 ---
 
@@ -92,16 +113,17 @@ compiled against .NET Framework 4.8 and not merely written.
 
 Being explicit about the limits of the evidence is better than overclaiming:
 
-| Not verified here | Why | Where it must be verified |
+| Not verified here | Why | Where it is covered |
 |---|---|---|
-| The application running | Windows Forms cannot execute on macOS | The Windows virtual machine, by pressing F5 |
-| SQL Server **LocalDB** specifically | LocalDB is a Windows-only feature | The Windows virtual machine; the schema was validated against a T-SQL compatible engine |
-| The WinForms designer opening each form | Requires Visual Studio | The Windows virtual machine |
+| The WinForms designer opening each form | The forms are laid out in code, so there is no designer file to open. This is a stated limitation, not a defect | `src/SCAIS/README.md` section 6 |
+| The nine-step demonstration path end to end — sign in as each role, submit a plan, approve it, read the message, run both reports | The team walks it while recording the demonstration video | [`09-demo-video-runbook.md`](09-demo-video-runbook.md) — the recording runbook and script |
+| Printing through `PrintDocument` | Needs a printer driver or Microsoft Print to PDF on the machine | The Windows machine, during the recording |
 
-**The procedure for closing these three gaps is
+**The procedure for the demonstration path is
 [`08-windows-first-run-and-test.md`](08-windows-first-run-and-test.md)** — the pre-flight
 checklist, the build steps, the nine-step demonstration path, and the five most likely
-first-run failures with their fixes.
+first-run failures with their fixes — and
+[`09-demo-video-runbook.md`](09-demo-video-runbook.md) for the script that follows it.
 
 ---
 

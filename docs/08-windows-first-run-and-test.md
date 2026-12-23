@@ -44,9 +44,11 @@ If LocalDB is the problem, the application reports it itself with a message box 
 1. Make sure the toolbar shows **Debug** and **Any CPU**.
 2. Press **F5**.
 
-On the first run the application creates its own database: `DatabaseManager.EnsureDatabase()`
-runs before the login screen appears, creating the `SCAIS` database and applying the embedded
-schema and seed data. Nothing has to be attached or configured by hand.
+The database is the LocalDB data file **`SCAIS/Database/SCAIS.mdf`** (with `SCAIS_log.ldf`),
+part of the project and attached through `AttachDbFilename=|DataDirectory|\SCAIS.mdf`.
+`DatabaseManager.EnsureDatabase()` runs before the login screen appears and, if the file is
+missing (a fresh clone), creates it and applies the embedded schema and seed data. Nothing has
+to be attached or configured by hand.
 
 ### Sign-in credentials
 
@@ -194,7 +196,7 @@ presentation:
 | Redraw the 12 diagrams in Enterprise Architect and export them | `docs/uml/README.md` |
 | Insert the 12 screenshots and the code screenshots into the report | `docs/report/` — search for `[SCREENSHOT:` and `[CODE:` |
 | Complete the cover sheet and the work distribution plan with real names | `docs/05-work-distribution.md` |
-| Record the demonstration video | — |
+| Record the demonstration video | [`09-demo-video-runbook.md`](09-demo-video-runbook.md) — the recording runbook and read-aloud script |
 
 See `docs/report/README.md` for the assembly checklist and the mark each section carries.
 
