@@ -75,7 +75,7 @@ Submission zip must be named `S1G1` (Stream 1, Group 1) and contain: Project Rep
 5. [`src/SCAIS/README.md`](src/SCAIS/README.md) — the application's own README: architecture, credentials and the demonstration script.
 6. [`docs/07-verification.md`](docs/07-verification.md) — what was verified and how, including the database checks run against a live engine.
 7. [`docs/09-demo-video-runbook.md`](docs/09-demo-video-runbook.md) — the recording runbook and the read-aloud script for the demonstration video, screen by screen. The same document is also saved as [`09-demo-video-runbook.html`](docs/09-demo-video-runbook.html) (open in a browser, print to PDF) and [`09-demo-video-runbook.docx`](docs/09-demo-video-runbook.docx).
-8. [`docs/video/slides.html`](docs/video/slides.html) — the **slide deck for the video**: 27 slides with the words to read in a band on each slide, and the 35 screenshots of the test run in [`docs/video/screenshots/`](docs/video/screenshots). Open it in a browser and press **F11**.
+8. [`docs/video/slides.html`](docs/video/slides.html) — the **slide deck for the video**: 27 slides with the words to read in a band on each slide, and the 35 screenshots of the test run in [`docs/video/screenshots/`](docs/video/screenshots). Open it in a browser and press **F11**. The script is also written out per slide in [`docs/video/Script.md`](docs/video/Script.md) (and print-ready as [`Script.html`](docs/video/Script.html)) — Slide 1 to Slide 27.
 
 ### The diagrams (for redrawing in Enterprise Architect)
 9. [`docs/uml/README.md`](docs/uml/README.md) — the diagram index and the EA redraw guide.
